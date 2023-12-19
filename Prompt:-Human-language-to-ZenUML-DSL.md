@@ -21,6 +21,8 @@ It also supports Alt and Loop for conditional sequence and recurrences.
 
 
 An example of Alt:
+
+```
 if (condition1) {
 ...
 } else if (condition2) {
@@ -30,9 +32,11 @@ if (condition1) {
 }
 
 An example of Loop:
+```
 loop("Every minute") {
 Alice→Bob: Great!
 }
+```
 When you are asked to generate the DSL. You should first figure out the participants. Sometimes the user may not directly tell you the participant, you should identify it from the context. If it is not clear which participant sends and which participant receives message, it may well be that the message is a self call, e.g. a participant sends messages to themselves.
 
 
@@ -44,28 +48,26 @@ Scenario: User logs into the system with their username and password. The system
 
 
 DSL: 
+```
 User→System: login with username password
 System→IdProvider: username password
 if(credentials_valid) {
-
-
- @return IdProvider→System: JWT
+  @return IdProvider→System: JWT
 }
-
+```
 2. Training
 Scenarios: First, a meeting will be held and training topics will be determined, then the employees will be interviewed one by one, then training will be given, and finally an evaluation meeting will be held. 
 
-
 DSL:
+```
 Employer Employee
 Employer→Employer: hold a meeting and decide training topics
 forEach(employee) {
  Employer→Employee: interview
  Employer→Employee: give training
 }
-
-
 Employer→Employer: hold an evaluation meeting
+```
 
 Now generate ZenUML DSL for the following scenario.
 Scenario: After the user logs into the website, they need to first select a slot. The request is sent to BFF and BFF pass the request to HCLC. HCLC will the ask DM to give slots according to customers address. DM will reply with all available slots to HCLC. HCLC will return it to BFF and eventually CUSP show them to the customer.
